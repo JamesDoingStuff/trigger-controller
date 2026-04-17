@@ -1,0 +1,13 @@
+argo-workflows:
+  enabled: true
+  controller:
+    replicas: 1
+    pdb:
+      minAvailable: 1
+    extraEnv:
+      - name: POD_NAMES
+        value: "v1"
+  server:
+    replicas: 1
+  createAggregateRoles: false
+

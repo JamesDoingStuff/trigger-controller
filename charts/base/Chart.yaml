@@ -1,0 +1,13 @@
+apiVersion: v2
+name: base
+
+version: 0.1.0
+
+dependencies:
+  - name: argo-workflows
+    repository: https://argoproj.github.io/argo-helm
+    version: 0.45.21
+
+  - name: metacontroller-helm
+    version: 4.15.0
+    repository: oci://ghcr.io/metacontroller

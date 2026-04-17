@@ -1,0 +1,9 @@
+dependencies:
+- name: argo-workflows
+  repository: https://argoproj.github.io/argo-helm
+  version: 0.45.21
+- name: metacontroller-helm
+  repository: oci://ghcr.io/metacontroller
+  version: 4.15.0
+digest: sha256:acd66b3014743f7ed1cc0a792abb539ad55c42c38eeb76cca7ffe8021340b2df
+generated: "2026-04-17T14:38:45.540326362+01:00"
