@@ -1,0 +1,6 @@
+apiVersion: workflows.diamond.ac.uk/v1Alpha1
+kind: Trigger
+metadata:
+  name: hello-world-trigger
+source:
+  type:
