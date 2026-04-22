@@ -2,5 +2,12 @@ apiVersion: workflows.diamond.ac.uk/v1Alpha1
 kind: Trigger
 metadata:
   name: hello-world-trigger
-source:
-  type:
+spec:
+  beamline: p99
+  triggerType: amqp
+  workflowTemplate: example-template
+  parameters: []
+  enabled: true
+
+  
+

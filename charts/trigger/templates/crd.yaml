@@ -1,0 +1,70 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: triggers.workflows.diamond.ac.uk
+  annotations:
+    workflows.diamond.ac.uk/sensor: true
+spec:
+  group: workflows.diamond.ac.uk
+  names:
+    kind: Trigger
+    plural: triggers
+    singular: trigger
+  scope: Namespaced
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            type: object
+            properties:
+              enabled:
+                type: boolean
+              triggerType:
+                type: object
+              workflowTemplate:
+                type: object
+              parameters:
+                type: array
+            required:
+              - enabled
+              - triggerType
+              - workflowTemplate
+        required:
+          - spec
+    subresources:
+     status: {}
+
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: triggermanagers.workflows.diamond.ac.uk
+  annotations:
+    workflows.diamond.ac.uk/sensor: true
+spec:
+  group: workflows.diamond.ac.uk
+  names:
+    kind: TriggerManager
+    plural: triggermanagers
+    singular: triggermanger
+  scope: Namespaced
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        properties:
+          spec:
+            type: object
+            properties:
+              enabled:
+                type: boolean
+    subresources:
+     status: {}
