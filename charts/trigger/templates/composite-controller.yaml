@@ -1,25 +1,25 @@
 apiVersion: metacontroller.k8s.io/v1alpha1
 kind: CompositeController
 metadata:
-  names: trigger-controller
+  name: trigger-controller
 spec:
   generateSelector: true
   parentResource:
     apiVersion: workflows.diamond.ac.uk/v1alpha1
     resource: triggermanagers
   childResources:
-    - apiVersion: argoproj.io/v1alpha1
-      resource: eventsources
-      updateStrategy:
-        method: InPlace
+    # - apiVersion: argoproj.io/v1alpha1
+    #   resource: eventsources
+    #   updateStrategy:
+    #     method: InPlace
     - apiVersion: argoproj.io/v1alpha1
       resource: sensors
       updateStrategy:
         method: InPlace
-    hooks:
-      sync:
-        webhook:
-          url: http://metacontroller.diamond.ac.uk/sync
-      customize:
-        webhook:
-          url: http://metacontroller.diamond.ac.uk/customize
+  hooks:
+    sync:
+      webhook:
+        url: http://workflows-metacontroller.default/sync
+    customize:
+      webhook:
+        url: http://workflows-metacontroller.default/customize

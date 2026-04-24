@@ -35,7 +35,7 @@ spec:
                     container:
                       image: busybox
                       command: [echo]
-                      args: ["{{inputs.parameters.message}}"]
+                      args: []
           parameters:
             - src:
                 dependencyName: test-dep

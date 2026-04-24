@@ -2,8 +2,6 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: triggers.workflows.diamond.ac.uk
-  annotations:
-    workflows.diamond.ac.uk/sensor: true
 spec:
   group: workflows.diamond.ac.uk
   names:
@@ -12,7 +10,7 @@ spec:
     singular: trigger
   scope: Namespaced
   versions:
-  - name: v1
+  - name: v1alpha1
     served: true
     storage: true
     schema:
@@ -24,15 +22,23 @@ spec:
             properties:
               enabled:
                 type: boolean
-              triggerType:
-                type: object
+              # triggerType:
+              #   type: string
               workflowTemplate:
-                type: object
+                type: string
+              eventName: 
+                type: string
               parameters:
                 type: array
+                items:
+                  type: object
+                  properties:
+                    name: 
+                      type: string
+                    dataKey:
+                      type: string
             required:
               - enabled
-              - triggerType
               - workflowTemplate
         required:
           - spec
@@ -44,17 +50,15 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   name: triggermanagers.workflows.diamond.ac.uk
-  annotations:
-    workflows.diamond.ac.uk/sensor: true
 spec:
   group: workflows.diamond.ac.uk
   names:
     kind: TriggerManager
     plural: triggermanagers
-    singular: triggermanger
+    singular: triggermanager
   scope: Namespaced
   versions:
-  - name: v1
+  - name: v1alpha1
     served: true
     storage: true
     schema:
@@ -66,5 +70,7 @@ spec:
             properties:
               enabled:
                 type: boolean
+              # triggerType:
+              #   type: string
     subresources:
      status: {}

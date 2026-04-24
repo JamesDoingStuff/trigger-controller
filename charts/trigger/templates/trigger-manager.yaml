@@ -1,0 +1,6 @@
+apiVersion: workflows.diamond.ac.uk/v1alpha1
+kind: TriggerManager
+metadata:
+  name: hello-manager
+spec:
+  enabled: true
