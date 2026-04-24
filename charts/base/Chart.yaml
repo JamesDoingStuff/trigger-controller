@@ -1,12 +1,17 @@
 apiVersion: v2
 name: base
 
-version: 0.1.0
+version: 0.1.1
 
 dependencies:
   - name: argo-workflows
     repository: https://argoproj.github.io/argo-helm
     version: 0.45.21
+
+  - name: argo-events
+    alias: argoevents
+    repository: https://argoproj.github.io/argo-helm
+    version: 2.4.9
 
   - name: metacontroller-helm
     version: 4.15.0
