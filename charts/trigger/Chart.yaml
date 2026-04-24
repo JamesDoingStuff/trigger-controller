@@ -1,0 +1,6 @@
+apiVersion: v2
+name: trigger
+description: Demo controller to coaelesce user-defined Triggers into one Argo Events Sensor
+type: application
+
+version: 0.1.0
